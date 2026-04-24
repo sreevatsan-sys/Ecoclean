@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#e8f5f1,#d6ece5);
+}
+
+/* Card Container */
+.register-container{
+    width:400px;
+    background:#f4f6f7;
+    padding:40px 30px;
+    border-radius:30px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* Heading */
+.register-container h1{
+    text-align:center;
+    font-size:30px;
+    margin-bottom:8px;
+    font-weight:700;
+}
+
+.subtitle{
+    text-align:center;
+    color:#7b8a97;
+    margin-bottom:30px;
+}
+
+/* Labels */
+label{
+    font-size:13px;
+    font-weight:600;
+    color:#7b8a97;
+    letter-spacing:1px;
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+/* Inputs & Select */
+input, select{
+    width:100%;
+    padding:15px;
+    margin-top:8px;
+    border-radius:15px;
+    border:1px solid #d5dbe0;
+    outline:none;
+    font-size:15px;
+    background:#eef1f4;
+}
+
+/* Button */
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:20px;
+    background:#159a6d;
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:10px;
+    transition:0.3s;
+    box-shadow:0 10px 20px rgba(21,154,109,0.3);
+}
+
+button:hover{
+    background:#12865e;
+}
+
+/* Bottom Text */
+.bottom-text{
+    text-align:center;
+    margin-top:25px;
+    color:#7b8a97;
+}
+
+.bottom-text a{
+    color:#159a6d;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.bottom-text a:hover{
+    text-decoration:underline;
+}
+
+hr{
+    margin:25px 0;
+    border:0.5px solid #d5dbe0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="register-container">
+    <h1>Create Account</h1>
+    <p class="subtitle">Register to help clean our city</p>
+
+    <form onsubmit="registerUser(event)">
+        
+        <div class="input-group">
+            <label>FULL NAME</label>
+            <input type="text" id="fullname" placeholder="John Doe" required>
+        </div>
+
+        <div class="input-group">
+            <label>EMAIL ADDRESS</label>
+            <input type="email" id="email" placeholder="john@example.com" required>
+        </div>
+
+        <div class="input-group">
+            <label>PASSWORD</label>
+            <input type="password" id="password" placeholder="••••••••" required>
+        </div>
+
+        <div class="input-group">
+            <label>JOIN AS</label>
+            <select id="role" required>
+                <option value="Resident">Resident</option>
+                <option value="Municipal Worker">Municipal Worker</option>
+                <option value="Admin">Admin</option>
+            </select>
+        </div>
+
+        <button type="submit">Register Account</button>
+
+        <hr>
+
+        <div class="bottom-text">
+            Already have an account? 
+            <a href="login.html">Sign in instead</a>
+        </div>
+    </form>
+</div>
+
+<script>
+function showError(inputId, message){
+    let input = document.getElementById(inputId);
+
+    let oldError = input.nextElementSibling;
+    if(oldError && oldError.classList.contains("error")){
+        oldError.remove();
+    }
+
+    let error = document.createElement("div");
+    error.className = "error";
+    error.style.color = "red";
+    error.style.fontSize = "12px";
+    error.style.marginTop = "5px";
+    error.innerText = message;
+
+    input.after(error);
+}
+
+function clearErrors(){
+    document.querySelectorAll(".error").forEach(e => e.remove());
+}
+
+function validateEmail(email){
+    let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return pattern.test(email);
+}
+
+function validateName(name){
+    let pattern = /^[A-Za-z\s]{3,}$/;
+    return pattern.test(name);
+}
+
+function registerUser(event){
+    event.preventDefault();
+
+    clearErrors();
+
+    let name = document.getElementById("fullname").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let role = document.getElementById("role").value;
+
+    let isValid = true;
+
+    // Name validation
+    if(name === ""){
+        showError("fullname", "Full name is required");
+        isValid = false;
+    } else if(!validateName(name)){
+        showError("fullname", "Only letters, min 3 characters");
+        isValid = false;
+    }
+
+    // Email validation
+    if(email === ""){
+        showError("email", "Email is required");
+        isValid = false;
+    } else if(!validateEmail(email)){
+        showError("email", "Enter a valid email");
+        isValid = false;
+    }
+
+    // Password validation
+    if(password === ""){
+        showError("password", "Password is required");
+        isValid = false;
+    } else if(password.length < 6){
+        showError("password", "Minimum 6 characters required");
+        isValid = false;
+    }
+
+    // Role validation
+    if(!role){
+        showError("role", "Please select a role");
+        isValid = false;
+    }
+
+    if(!isValid) return;
+
+    // Get users
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    // Duplicate email check
+    let userExists = users.find(user => user.email === email);
+
+    if(userExists){
+        showError("email", "Email already registered");
+        return;
+    }
+
+    // Save user
+    users.push({
+        fullname: name,
+        email: email,
+        password: password,
+        role: role
+    });
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Registration Successful!");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

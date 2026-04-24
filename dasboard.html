@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <script>
+    let user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+    if(!user){
+        alert("Please login first!");
+        window.location.href = "login.html";
+    }
+    </script>
+
+</head>
+<body>
+
+<h1>Welcome to Dashboard</h1>
+
+<button onclick="logout()">Logout</button>
+
+<script>
+function logout(){
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Report - ECOCLEAN</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+/* ===== HEADER ===== */
+.header{
+    text-align:center;
+    padding:40px 20px 10px;
+}
+
+.header h1{
+    font-size:32px;
+    font-weight:700;
+    color:#1f2d3d;
+}
+
+.header p{
+    color:#7b8a97;
+    font-size:14px;
+    margin-top:8px;
+}
+
+/* ===== FORM CARD ===== */
+.form-container{
+    max-width:600px;
+    margin:20px auto 60px;
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    font-size:12px;
+    font-weight:600;
+    color:#7b8a97;
+    margin-bottom:8px;
+    letter-spacing:1px;
+}
+
+select, textarea{
+    width:100%;
+    padding:12px;
+    border-radius:12px;
+    border:1px solid #dfe6ed;
+    font-size:14px;
+    outline:none;
+}
+
+textarea{
+    resize:none;
+    height:100px;
+}
+
+/* ===== UPLOAD BOX ===== */
+.upload-box{
+    border:2px dashed #dfe6ed;
+    border-radius:20px;
+    padding:40px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.upload-box:hover{
+    background:#f9fbfc;
+}
+
+.upload-box img{
+    width:60px;
+    margin-bottom:10px;
+}
+
+.upload-box p{
+    font-size:14px;
+    color:#7b8a97;
+}
+
+.upload-preview{
+    margin-top:15px;
+    text-align:center;
+}
+
+.upload-preview img{
+    max-width:100%;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+/* ===== BUTTON ===== */
+.submit-btn{
+    width:100%;
+    margin-top:25px;
+    padding:15px;
+    background:#159a6d;
+    color:white;
+    border:none;
+    border-radius:15px;
+    font-weight:600;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.submit-btn:hover{
+    background:#13885f;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#eaeaea;
+    padding:20px 60px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    font-size:14px;
+    color:#555;
+}
+
+.footer-links{
+    display:flex;
+    gap:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h1>➕ New Report</h1>
+    <p>Be specific about the location to help officials respond faster.</p>
+</div>
+
+<!-- FORM -->
+<div class="form-container">
+
+    <div class="form-group">
+        <label>ISSUE CATEGORY</label>
+        <select id="category">
+            <option>Dustbin Overfilled</option>
+            <option>Garbage Dumping</option>
+            <option>Blocked Drain</option>
+            <option>Street Litter</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>GENERAL AREA</label>
+        <select id="area">
+            <option>Block A (Residential)</option>
+            <option>Block B (Commercial)</option>
+            <option>Market Area</option>
+            <option>School Zone</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>DETAILED DESCRIPTION</label>
+        <textarea id="description" placeholder="Tell us more (e.g., Near the blue bank building, smells bad, hazardous materials visible...)"></textarea>
+    </div>
+
+    <div class="form-group">
+        <div class="upload-box" onclick="document.getElementById('photoInput').click()">
+            📷
+            <p><strong>Upload Photo Evidence</strong><br>
+            (OPTIONAL BUT RECOMMENDED)</p>
+        </div>
+        <input type="file" id="photoInput" hidden accept="image/*" onchange="previewImage(event)">
+        <div class="upload-preview" id="preview"></div>
+    </div>
+
+    <button class="submit-btn" onclick="submitReport()">CONFIRM SUBMISSION</button>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div><strong>ECOCLEAN SYSTEM</strong></div>
+
+    <div class="footer-links">
+        <span>Privacy</span>
+        <span>Terms</span>
+        <span>Citizen Charter</span>
+    </div>
+
+    <div>© 2024 MUNICIPALITY WASTE DEPT.</div>
+</footer>
+
+<script>
+function submitReport(event){
+    event.preventDefault();
+
+    let title = document.getElementById("title").value;
+    let description = document.getElementById("description").value;
+
+    if(title === "" || description === ""){
+        alert("Please fill all fields!");
+        return;
+    }
+
+    // Get existing reports
+    let reports = JSON.parse(localStorage.getItem("reports")) || [];
+
+    // Create new report object
+    let newReport = {
+        id: Date.now(),
+        title: title,
+        description: description,
+        status: "Active"
+    };
+
+    reports.push(newReport);
+
+    localStorage.setItem("reports", JSON.stringify(reports));
+
+    alert("Report Submitted Successfully!");
+
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

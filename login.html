@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#e8f5f1,#d6ece5);
+}
+
+/* Card Container */
+.login-container{
+    width:380px;
+    background:#f4f6f7;
+    padding:40px 30px;
+    border-radius:25px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* Heading */
+.login-container h1{
+    text-align:center;
+    font-size:32px;
+    margin-bottom:10px;
+    font-weight:700;
+}
+
+.subtitle{
+    text-align:center;
+    color:#7b8a97;
+    margin-bottom:30px;
+}
+
+/* Labels */
+label{
+    font-size:13px;
+    font-weight:600;
+    color:#7b8a97;
+    letter-spacing:1px;
+}
+
+/* Input Fields */
+.input-group{
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    margin-top:8px;
+    border-radius:15px;
+    border:1px solid #d5dbe0;
+    outline:none;
+    font-size:15px;
+    background:#eef1f4;
+}
+
+/* Button */
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:20px;
+    background:#159a6d;
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:10px;
+    transition:0.3s;
+    box-shadow:0 10px 20px rgba(21,154,109,0.3);
+}
+
+button:hover{
+    background:#12865e;
+}
+
+/* Bottom Text */
+.bottom-text{
+    text-align:center;
+    margin-top:25px;
+    color:#7b8a97;
+}
+
+.bottom-text a{
+    color:#159a6d;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.bottom-text a:hover{
+    text-decoration:underline;
+}
+
+hr{
+    margin:25px 0;
+    border:0.5px solid #d5dbe0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+    <h1>Welcome Back</h1>
+    <p class="subtitle">Sign in to track your reports</p>
+
+    <form onsubmit="loginUser(event)">
+        
+        <div class="input-group">
+            <label>EMAIL ADDRESS</label>
+            <input type="email" id="email" placeholder="john@example.com" required>
+        </div>
+
+        <div class="input-group">
+            <label>PASSWORD</label>
+            <input type="password" id="password" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit">Sign In</button>
+
+        <hr>
+
+        <div class="bottom-text">
+            New here? <a href="register.html">Create an account</a>
+        </div>
+    </form>
+</div>
+
+<script>
+function showError(inputId, message) {
+    const input = document.getElementById(inputId);
+    const oldError = input.nextElementSibling;
+    if (oldError && oldError.classList.contains("error")) {
+        oldError.remove();
+    }
+
+    const error = document.createElement("div");
+    error.className = "error";
+    error.style.color = "red";
+    error.style.fontSize = "12px";
+    error.style.marginTop = "5px";
+    error.innerText = message;
+
+    input.after(error);
+}
+
+function clearErrors() {
+    document.querySelectorAll(".error").forEach(e => e.remove());
+}
+
+function validateEmail(email) {
+    const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return pattern.test(email);
+}
+
+function loginUser(event) {
+    event.preventDefault();
+    clearErrors();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    let isValid = true;
+
+    if (email === "") {
+        showError("email", "Email is required");
+        isValid = false;
+    } else if (!validateEmail(email)) {
+        showError("email", "Enter a valid email address");
+        isValid = false;
+    }
+
+    if (password === "") {
+        showError("password", "Password is required");
+        isValid = false;
+    } else if (password.length < 6) {
+        showError("password", "Password must be at least 6 characters");
+        isValid = false;
+    }
+
+    if (!isValid) return;
+
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+    const validUser = users.find(user => user.email === email && user.password === password);
+
+    if (validUser) {
+        localStorage.setItem("loggedInUser", JSON.stringify(validUser));
+        alert("Login Successful!");
+        window.location.href = "index.html";
+    } else {
+        alert("Invalid Email or Password");
+    }
+}
+</script>
+
+</body>
+</html>

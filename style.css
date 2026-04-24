@@ -1,0 +1,88 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to right, #e8f5e9, #f1f8e9);
+    margin: 0;
+    padding: 0;
+}
+
+/* Navbar */
+.navbar {
+    background: linear-gradient(to right, #2e7d32, #1b5e20);
+}
+
+.navbar h3 {
+    font-weight: 600;
+}
+
+/* Buttons */
+.btn-success {
+    background-color: #2e7d32 !important;
+    border: none;
+}
+
+.btn-success:hover {
+    background-color: #1b5e20 !important;
+}
+
+.btn-warning {
+    background-color: #8bc34a !important;
+    border: none;
+    color: white !important;
+}
+
+.btn-warning:hover {
+    background-color: #689f38 !important;
+}
+
+/* Cards */
+.card {
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: none;
+}
+
+/* Form Styling */
+input, textarea, select {
+    border-radius: 10px !important;
+    border: 1px solid #c8e6c9 !important;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #2e7d32 !important;
+    box-shadow: 0 0 5px #81c784 !important;
+}
+
+/* Headings */
+h2, h3, h4 {
+    color: #1b5e20;
+    font-weight: 600;
+}
+
+/* Map */
+#map {
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Dashboard Cards */
+.dashboard-card {
+    border-radius: 15px;
+    padding: 20px;
+    color: white;
+}
+
+.pending { background: #ffb300; }
+.progress { background: #42a5f5; }
+.resolved { background: #2e7d32; }
+
+/* Footer */
+footer {
+    background-color: #1b5e20;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    margin-top: 40px;
+}

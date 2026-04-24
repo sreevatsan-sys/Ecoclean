@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Official Channels - ECOCLEAN</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+/* ===== SECTION ===== */
+.section{
+    text-align:center;
+    padding:60px 20px 40px;
+}
+
+.section h2{
+    font-size:30px;
+    font-weight:700;
+    color:#1f2d3d;
+}
+
+.section p{
+    font-size:14px;
+    color:#7b8a97;
+    margin-top:10px;
+    max-width:500px;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+/* ===== CARDS ===== */
+.channels{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin-top:40px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    width:320px;
+    border-radius:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.06);
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 12px 30px rgba(0,0,0,0.1);
+}
+
+.icon{
+    font-size:40px;
+    margin-bottom:20px;
+    color:#159a6d;
+}
+
+.card small{
+    font-size:11px;
+    color:#7b8a97;
+    letter-spacing:1px;
+}
+
+.card h3{
+    margin-top:10px;
+    font-size:18px;
+    color:#1f2d3d;
+}
+
+.card a{
+    display:block;
+    margin-top:10px;
+    color:#159a6d;
+    font-weight:600;
+    text-decoration:none;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#eaeaea;
+    padding:20px 60px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    font-size:14px;
+    color:#555;
+    margin-top:80px;
+}
+
+.footer-links{
+    display:flex;
+    gap:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SECTION -->
+<section class="section">
+    <h2>Official Channels</h2>
+    <p>
+        Having technical issues with the portal or have an urgent waste emergency?
+        Reach out to us through our direct lines.
+    </p>
+
+    <div class="channels">
+
+        <!-- EMAIL CARD -->
+        <div class="card" onclick="sendEmail()">
+            <div class="icon">📧</div>
+            <small>SEND A TICKET</small>
+            <h3>Email Support</h3>
+            <a href="mailto:support.clean@city.gov">support.clean@city.gov</a>
+        </div>
+
+        <!-- PHONE CARD -->
+        <div class="card" onclick="callHotline()">
+            <div class="icon">📞</div>
+            <small>URGENT EMERGENCY</small>
+            <h3>Hotline</h3>
+            <a href="tel:+911800442991">+91 (1800) 442-991</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div><strong>ECOCLEAN SYSTEM</strong></div>
+
+    <div class="footer-links">
+        <span>Privacy</span>
+        <span>Terms</span>
+        <span>Citizen Charter</span>
+    </div>
+
+    <div>© 2024 MUNICIPALITY WASTE DEPT.</div>
+</footer>
+
+<script>
+function sendEmail(){
+    window.location.href = "mailto:support.clean@city.gov";
+}
+
+function callHotline(){
+    window.location.href = "tel:+911800442991";
+}
+</script>
+
+</body>
+</html>
